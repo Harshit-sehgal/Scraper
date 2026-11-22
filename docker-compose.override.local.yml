@@ -113,6 +113,10 @@ services:
     secrets: []
 
   nginx:
+    # Loopback only: this local stack must not be reachable from the LAN.
+    # Base file publishes 80/443 on ${HOST}; replace with the one local port.
+    ports: !override
+      - "127.0.0.1:${HTTP_PORT:-8000}:80"
     volumes:
       # Replace the default nginx config with an HTTP-only version for local testing
       - ./nginx.local.conf:/etc/nginx/nginx.conf:ro
